@@ -57,7 +57,7 @@ h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size
 .navrow button{all:unset;cursor:pointer;font-size:14px;color:var(--dim)}
 .navrow button:hover,.navrow button:focus-visible{color:var(--ink)}
 .navrow button[disabled]{visibility:hidden}
-.final blockquote{font-style:italic;font-size:clamp(20px,2.4vw,26px);margin:0 0 20px;line-height:1.4}
+.final blockquote{font-size:clamp(20px,2.4vw,26px);margin:0 0 20px;line-height:1.4}
 .final blockquote span{display:block;margin-top:8px;font-size:14px;font-style:normal;color:var(--dim)}
 .final p{font-size:16.5px;line-height:1.65;margin:0 0 14px}
 footer{margin-top:auto;padding-top:40px;text-align:center;color:var(--dim);font-size:12.5px}
@@ -126,6 +126,7 @@ h1{color:#ffe81f;-webkit-text-stroke:0;font-weight:700;font-size:clamp(38px,6vw,
 @media (max-width:700px){.page{zoom:1}}
 .panel{border-top:0}
 .check{border-top:0}
+em,i,blockquote{font-style:normal}
 </style>
 </head>
 <body>
@@ -154,20 +155,20 @@ h1{color:#ffe81f;-webkit-text-stroke:0;font-weight:700;font-size:clamp(38px,6vw,
 const D = "https://drive.google.com/file/d/";
 const EVENTS = [
   { short:"Money finances war", yr:"32–19 BBY", title:"Money Finances War", when:"Clone Wars: 32–19 BBY · US: 1934–2010",
-    gal:`<p>The Trade Federation has an army of droids and a seat in the Senate. They initiate the conflict. The Banking Clan provides the financing. In Season 6, Episode 7, of <em>The Clone Wars</em>, the Senate votes to put the banks under the Chancellor's control.</p>`,
-    us:`<ul><li><b>1934–36:</b> the Nye Committee of the Senate looks into "merchants of death," including bankers and manufacturers of armaments, who profited from World War I.</li><li><b>1961:</b> President Eisenhower warns the nation about the "military-industrial complex."</li><li><b>2010:</b> in the <em>Citizens United</em> decision, the Supreme Court permits corporations to spend unlimited sums of money to influence elections.</li></ul>`,
+    gal:`<p>The Trade Federation has an army of droids and a seat in the Senate. They initiate the conflict. The Banking Clan provides the financing. In Season 6, Episode 7, of The Clone Wars, the Senate votes to put the banks under the Chancellor's control.</p>`,
+    us:`<ul><li><b>1934–36:</b> the Nye Committee of the Senate looks into "merchants of death," including bankers and manufacturers of armaments, who profited from World War I.</li><li><b>1961:</b> President Eisenhower warns the nation about the "military-industrial complex."</li><li><b>2010:</b> in the Citizens United decision, the Supreme Court permits corporations to spend unlimited sums of money to influence elections.</li></ul>`,
    check:`Congress controls the budget, so no president can pay for a war alone. But since 2010, that check has gotten weaker: money now flows into the campaigns of the same people who vote on spending.` },
   { short:"Emergency powers", yr:"22 BBY", title:"Granting the Government “Temporary” Emergency Powers", when:"Clone Wars: 22 BBY · US: 2001–2020",
-    gal:`<p>In <em>Attack of the Clones</em> the Senate gives Chancellor Palpatine the authority to raise an army to deal with the crisis. He says he'll give up the power once the emergency is over. He doesn't.</p>`,
+    gal:`<p>In Attack of the Clones the Senate gives Chancellor Palpatine the authority to raise an army to deal with the crisis. He says he'll give up the power once the emergency is over. He doesn't.</p>`,
     us:`<p>Less than two months after the 9/11 attacks, Congress passes the <b>USA PATRIOT Act</b>, expanding the government's authority to conduct surveillance. These provisions have been reauthorized many times since then, until Section 215 expired in March 2020.</p>`,
    check:`Sunset clauses. Some Patriot Act powers, including the Section 215 phone-records program, expired in March 2020 when Congress let them lapse. Palpatine's powers had no expiration date.` },
   { short:"The truth is suppressed", yr:"22–19 BBY", title:"The Truth Is Suppressed", when:"Clone Wars: 22–19 BBY · US: 1968–2005",
     gal:`<p>In Season 6, Episode 10, "The Lost One," the Jedi learn Count Dooku has control of their clone army. They don't tell anyone. Clone Fives had already discovered there is a control chip in every clone. No one believed him.</p>`,
-    us:`<ul><li><b>1968–69:</b> the Army covers up the massacre of the villagers of My Lai for over a year.</li><li><b>1971:</b> the public is misled by the government on the situation in Vietnam, as revealed in the Pentagon Papers.</li><li><b>2005:</b> the <em>New York Times</em> exposes the NSA's warrantless wiretapping of Americans after 9/11.</li></ul>`,
-   check:`A free press. In <em>New York Times v. United States</em> (1971), the Supreme Court let newspapers publish the Pentagon Papers. Nobody in the Republic published the truth.`,
+    us:`<ul><li><b>1968–69:</b> the Army covers up the massacre of the villagers of My Lai for over a year.</li><li><b>1971:</b> the public is misled by the government on the situation in Vietnam, as revealed in the Pentagon Papers.</li><li><b>2005:</b> the New York Times exposes the NSA's warrantless wiretapping of Americans after 9/11.</li></ul>`,
+   check:`A free press. In New York Times v. United States (1971), the Supreme Court let newspapers publish the Pentagon Papers. Nobody in the Republic published the truth.`,
    clip:["Watch: the Jedi cover-up","1Jg_pMs6J_eUg_N5jMek7hDEngcnMU2P8"] },
  { short:"Around the Senate", yr:"22–19 BBY", title:"Going Around the Legislature", when:"Clone Wars: 22–19 BBY · US: 2019–2025",
-   gal:`<p>The Senate keeps handing Palpatine more control, and over time it stops asking questions. By <em>Revenge of the Sith</em>, the Senate approves whatever he wants.</p>`,
+   gal:`<p>The Senate keeps handing Palpatine more control, and over time it stops asking questions. By Revenge of the Sith, the Senate approves whatever he wants.</p>`,
    us:`<ul><li><b>2019:</b> Congress refuses to pay for a border wall, so President Trump declares a national emergency to get the money anyway.</li><li><b>2025:</b> sweeping tariffs get imposed under emergency powers and are challenged in court.</li><li><b>June 2025:</b> US strikes on Iran happen without a vote from Congress.</li></ul>`,
    check:`The National Emergencies Act (1976), the War Powers Resolution (1973), and the courts, which can strike down emergency actions that go too far.` },
  { short:"Staying past the limit", yr:"32–19 BBY", title:"Staying Past the Limit", when:"Clone Wars: 32–19 BBY · US: 1932–2021",
@@ -176,12 +177,12 @@ const EVENTS = [
    check:`The 22nd Amendment (1951) limits presidents to two terms. On January 6, Congress went back into session and certified the election before dawn the next morning.` },
  { short:"Power made legal", yr:"19 BBY", title:"Power Made Legal", when:"Clone Wars: 19 BBY · US: 1937–2024",
    gal:`<p>Every step Palpatine takes gets a Senate vote. He never needs to break the law. He just gets the law changed.</p>`,
-   us:`<ul><li><b>1937:</b> FDR tries to add up to six new justices to the Supreme Court.</li><li><b>1973–74:</b> Nixon uses federal agencies against his political enemies, then refuses to hand over the Watergate tapes.</li><li><b>2024:</b> in <em>Trump v. United States</em>, the Supreme Court rules 6–3 that presidents have immunity for official acts.</li></ul>`,
-   check:`The Senate killed FDR's court plan. In <em>United States v. Nixon</em> (1974), the Supreme Court ruled 8–0 that Nixon had to turn over the tapes, and he resigned on August 9, 1974.` },
+   us:`<ul><li><b>1937:</b> FDR tries to add up to six new justices to the Supreme Court.</li><li><b>1973–74:</b> Nixon uses federal agencies against his political enemies, then refuses to hand over the Watergate tapes.</li><li><b>2024:</b> in Trump v. United States, the Supreme Court rules 6–3 that presidents have immunity for official acts.</li></ul>`,
+   check:`The Senate killed FDR's court plan. In United States v. Nixon (1974), the Supreme Court ruled 8–0 that Nixon had to turn over the tapes, and he resigned on August 9, 1974.` },
  { short:"Soldiers who can't say no", yr:"22–19 BBY", title:"Soldiers Who Can't Say No", when:"Clone Wars: 22–19 BBY · US: 1945–1971",
    gal:`<p>On Umbara (Season 4, Episodes 7–10), General Krell tricks the 501st into firing on their own brothers. Once they learn the truth, they refuse him and arrest him. But every clone carries a hidden chip, and when Order 66 comes, none of them can refuse.</p>`,
    us:`<ul><li><b>Nuremberg (1945–46):</b> "just following orders" stops working as a defense for Nazi leaders.</li><li><b>My Lai (1968):</b> many soldiers obey. Pilot Hugh Thompson lands his helicopter in between and saves villagers.</li><li><b>1971:</b> Lt. William Calley claims he was following orders and is convicted anyway.</li></ul>`,
-   check:`Article 92 of the Uniform Code of Military Justice only requires soldiers to obey <em>lawful</em> orders. American soldiers can refuse. The clones never had that choice.`,
+   check:`Article 92 of the Uniform Code of Military Justice only requires soldiers to obey lawful orders. American soldiers can refuse. The clones never had that choice.`,
    clip:["Watch: Order 66","1TjVKYN1dvx5d762EeZIQLQTs8lbAL8ha"] },
  { short:"The Empire", yr:"19 BBY", title:"The Empire, With Applause", when:"Revenge of the Sith · 19 BBY", final:true,
    html:`<blockquote>“So this is how liberty dies… with thunderous applause.” <span>— Padmé Amidala</span></blockquote>
