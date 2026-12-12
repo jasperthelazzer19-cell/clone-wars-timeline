@@ -66,10 +66,41 @@ footer a{color:var(--dim)}
 @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:760px){.split{grid-template-columns:1fr;gap:24px}}
 @media (prefers-reduced-motion:reduce){.fade,#intro p{animation:none;opacity:1}}
+
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+/* entrance */
+h1{opacity:0}
+.page.go h1{animation:recede 2.2s cubic-bezier(.16,.84,.24,1) forwards}
+@keyframes recede{0%{opacity:0;transform:scale(2.6);letter-spacing:.5em;filter:blur(6px)}35%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1);letter-spacing:.06em}}
+.how{opacity:0}
+.page.go .how{animation:fadeUp .8s ease 1.9s forwards}
+.track::before{transform:scaleX(0);transform-origin:left}
+.page.go .track::before{animation:draw 1.4s cubic-bezier(.65,0,.35,1) 1.4s forwards}
+@keyframes draw{to{transform:scaleX(1)}}
+.progress{position:absolute;left:40px;top:31px;height:1px;width:0;background:var(--accent);box-shadow:0 0 8px rgba(255,232,31,.5);transition:width .9s cubic-bezier(.65,0,.35,1);z-index:0}
+.node{opacity:0}
+.page.go .node{animation:fadeUp .6s ease forwards;animation-delay:calc(1.7s + var(--i) * .11s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.node[aria-selected="true"] .dot{animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,232,31,.45)}100%{box-shadow:0 0 0 14px rgba(255,232,31,0)}}
+.fade > *{opacity:0;animation:fadeUp .55s ease forwards}
+.fade > *:nth-child(1){animation-delay:0s}.fade > *:nth-child(2){animation-delay:.08s}.fade > *:nth-child(3){animation-delay:.18s}
+.fade > *:nth-child(4){animation-delay:.28s}.fade > *:nth-child(5){animation-delay:.36s}.fade > *:nth-child(6){animation-delay:.44s}
+.split .side{opacity:0;animation:fadeUp .6s ease forwards}
+.split .side:nth-child(2){animation-delay:.12s}
+.fade{animation:none}
+#intro p{transition:opacity .6s ease, transform 1.2s ease}
+#intro.leaving p{opacity:0;transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){h1,.how,.node,.fade > *,.split .side{opacity:1!important;animation:none!important}.track::before{transform:none;animation:none}.grain{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 
 <div id="intro" role="button" tabindex="0" aria-label="Skip intro">
   <p>A long time ago, a Republic didn't lose a war. It voted itself into an Empire&hellip;</p>
@@ -82,7 +113,7 @@ footer a{color:var(--dim)}
     <div class="how">Click an event on the line</div>
   </header>
 
-  <div class="track-wrap"><div class="track"><div class="nodes" id="nodes" role="tablist" aria-label="Timeline events"></div></div></div></div>
+  <div class="track-wrap"><div class="track"><div class="progress" id="prog"></div><div class="nodes" id="nodes" role="tablist" aria-label="Timeline events"></div></div></div></div>
 
   <section class="panel" id="panel" role="tabpanel" aria-live="polite" hidden></section>
 
@@ -132,7 +163,7 @@ const nodes = document.getElementById("nodes"), panel = document.getElementById(
 let cur = -1;
 EVENTS.forEach((e,i)=>{
   const b = document.createElement("button");
-  b.className="node"; b.setAttribute("role","tab"); b.id="n"+i;
+  b.className="node"; b.setAttribute("role","tab"); b.id="n"+i; b.style.setProperty("--i",i);
   b.innerHTML = `<span class="dot"></span><span class="lbl">${e.short}</span>`;
   b.addEventListener("click",()=>select(i));
   nodes.appendChild(b);
@@ -140,6 +171,8 @@ EVENTS.forEach((e,i)=>{
 function select(i){
   cur = i; const e = EVENTS[i];
   panel.hidden=false; document.querySelector(".page").classList.add("open");
+  const dot=nodes.children[i].querySelector(".dot"), tr=document.querySelector(".track");
+  document.getElementById("prog").style.width=(dot.getBoundingClientRect().left-tr.getBoundingClientRect().left+7.5-40)+"px";
   [...nodes.children].forEach((n,k)=>{n.setAttribute("aria-selected", k===i); n.tabIndex = k===i?0:-1});
   
   const body = e.final ? `<div class="final">${e.html}</div>` : `
@@ -164,28 +197,30 @@ document.addEventListener("keydown",ev=>{
 
 /* Intro */
 const intro = document.getElementById("intro");
-function hideIntro(){ intro.classList.add("gone"); }
+function hideIntro(){ if(intro.classList.contains("gone")) return; intro.classList.add("leaving"); setTimeout(()=>{intro.classList.add("gone"); document.querySelector(".page").classList.add("go");},500); }
 intro.addEventListener("click",hideIntro);
 intro.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" ") hideIntro(); });
-document.getElementById("replay").addEventListener("click",e=>{e.preventDefault(); intro.classList.remove("gone"); intro.querySelector("p").style.animation="none"; void intro.offsetWidth; intro.querySelector("p").style.animation=""; });
+document.getElementById("replay").addEventListener("click",e=>{e.preventDefault(); document.querySelector(".page").classList.remove("go"); intro.classList.remove("gone","leaving"); intro.querySelector("p").style.animation="none"; void intro.offsetWidth; intro.querySelector("p").style.animation=""; });
 
 /* Starfield */
 (function(){
   const c = document.getElementById("stars"), x = c.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w,h,stars=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  let w,h,stars=[],dpr=Math.min(window.devicePixelRatio||1,2),mx=0,my=0,tx=0,ty=0;
+  addEventListener('mousemove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
   function size(){ w=innerWidth; h=innerHeight; c.width=w*dpr; c.height=h*dpr; x.setTransform(dpr,0,0,dpr,0,0);
     const n=Math.round(w*h/2600); stars=[];
     for(let i=0;i<n;i++) stars.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*0.9+0.1,t:Math.random()*6.28,s:Math.random()*0.02+0.005});
   }
   function frame(){
+    mx+=(tx-mx)*.04; my+=(ty-my)*.04;
     x.fillStyle="#030305"; x.fillRect(0,0,w,h);
     for(const s of stars){
       if(!reduce){ s.x -= s.z*0.18; if(s.x<0){s.x=w;s.y=Math.random()*h;} s.t+=s.s; }
       const a = 0.35+0.65*Math.abs(Math.sin(s.t))*s.z;
       x.fillStyle=`rgba(255,255,255,${a})`;
       const r = s.z*1.5;
-      x.fillRect(s.x,s.y,r,r);
+      x.fillRect(s.x+mx*s.z*14,s.y+my*s.z*14,r,r);
     }
     if(!reduce) requestAnimationFrame(frame);
   }
