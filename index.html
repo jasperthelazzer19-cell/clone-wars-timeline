@@ -200,7 +200,8 @@ function select(i){
   cur = i; const e = EVENTS[i];
   panel.hidden=false; document.querySelector(".page").classList.add("open");
   const dot=nodes.children[i].querySelector(".dot"), tr=document.querySelector(".track");
-  document.getElementById("prog").style.width=(dot.getBoundingClientRect().left-tr.getBoundingClientRect().left+7.5-40)+"px";
+  const z=parseFloat(getComputedStyle(document.querySelector(".page")).zoom)||1;
+  document.getElementById("prog").style.width=((dot.getBoundingClientRect().left-tr.getBoundingClientRect().left)/z+7.5-40)+"px";
   [...nodes.children].forEach((n,k)=>{n.setAttribute("aria-selected", k===i); n.tabIndex = k===i?0:-1});
   
   const body = e.final ? `<div class="final">${e.html}</div>` : `
