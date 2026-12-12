@@ -211,7 +211,7 @@ function select(i){
       <div class="side gal"><h3>In the Clone Wars</h3>${e.gal}</div>
       <div class="side us"><h3>In the United States</h3>${e.us}</div>
     </div>
-    <div class="check"><b>The Check</b><p>${e.check}</p></div>
+    
     ${e.clip?`<a class="clip" href="${D+e.clip[1]}/view" target="_blank" rel="noopener">${e.clip[0]} ↗</a>`:""}`;
   panel.innerHTML = `<div class="fade">
     <div class="panel-head"><h2>${i+1}. ${e.title}</h2><span class="when">${e.when}</span></div>
