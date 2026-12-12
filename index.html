@@ -104,11 +104,29 @@ body{color:var(--ink)}
 h1{font-weight:700;color:transparent;-webkit-text-stroke:1.6px #ffe81f;letter-spacing:.08em}
 @supports not (-webkit-text-stroke:1px #000){h1{color:#ffe81f}}
 #intro p{color:#4bd5ee;font-family:var(--body);font-weight:400}
+
+/* crawl-accurate pass: heavy News Gothic weight, filled yellow titles, bigger + crisper text */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-weight:700}
+h1{color:#ffe81f;-webkit-text-stroke:0;font-weight:700;font-size:clamp(38px,6vw,72px);letter-spacing:.06em}
+.how,.sub{font-size:18px;font-weight:700}
+.lbl{font-size:16px;font-weight:700}
+.panel h2{font-size:clamp(26px,3.4vw,36px)}
+.panel .when{font-size:16px}
+.side h3,.check b,.echo .lab{font-size:14px;font-weight:700}
+.side p,.side li,.check p,.final p{font-size:19px;line-height:1.55;font-weight:700}
+.final blockquote{font-size:clamp(23px,2.8vw,30px)}
+.clip,.navrow button{font-size:16px;font-weight:700}
+.ep{font-size:15px;font-weight:700}
+.cw{font-size:clamp(26px,3.8vw,40px);font-weight:700}
+.echo q{font-size:clamp(21px,2.4vw,26px);font-style:normal;font-weight:700}
+.echo .who{font-size:16px;font-weight:700}
+.controls .spin,.tap{font-size:15px;font-weight:700}
+#intro p{font-size:clamp(24px,3.4vw,36px)}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
 
 <div id="intro" role="button" tabindex="0" aria-label="Skip intro">
   <p>A long time ago, a Republic didn't lose a war. It voted itself into an Empire&hellip;</p>
@@ -236,5 +254,6 @@ document.getElementById("replay").addEventListener("click",e=>{e.preventDefault(
   size(); frame();
 })();
 </script>
+<script>document.querySelector("h1").addEventListener("animationend",e=>{const h=e.target;h.style.animation="none";h.style.opacity="1";h.style.transform="none";h.style.filter="none";});</script>
 </body>
 </html>
