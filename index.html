@@ -10,8 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Exo+2:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 :root{
-  --space:#02030a; --ink:#e9edf7; --dim:#97a1bd; --gold:#ffe81f; --blue:#4bd5ff; --red:#ff5a4e; --green:#6fe3a5;
-  --glass:rgba(10,16,34,.72); --edge:rgba(120,160,255,.22);
+  --space:#030305; --ink:#e7e7e9; --dim:#8c8d94; --line:rgba(255,255,255,.16); --accent:#ffe81f;
   --display:"Oxanium","Arial Narrow",sans-serif; --body:"Exo 2",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -20,67 +19,52 @@ body{background:var(--space);color:var(--ink);font-family:var(--body);overflow-x
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 .page{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;
   padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
-
-/* Intro */
-#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--space);cursor:pointer;transition:opacity 1.2s ease}
-#intro p{font-family:var(--body);color:var(--blue);font-size:clamp(20px,3.4vw,34px);max-width:22ch;text-align:left;line-height:1.35;margin:0;padding:0 24px;opacity:0;animation:introIn 1.6s ease .3s forwards}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--space);cursor:pointer;transition:opacity 1s ease}
+#intro p{color:#8fb4e8;font-size:clamp(20px,3vw,30px);max-width:24ch;line-height:1.4;margin:0;padding:0 24px;opacity:0;animation:introIn 1.6s ease .3s forwards}
 #intro small{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 #intro.gone{opacity:0;pointer-events:none}
 @keyframes introIn{to{opacity:1}}
-
-header{text-align:center;margin:8px auto 0;max-width:900px}
-.kicker{font-family:var(--display);font-weight:700;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(34px,6.4vw,76px);line-height:.95;margin:12px 0 10px;letter-spacing:.04em;color:var(--gold);
-  text-shadow:0 0 24px rgba(255,232,31,.25)}
-.sub{color:var(--dim);font-size:clamp(15px,1.7vw,18px);max-width:58ch;margin:0 auto;line-height:1.5}
-.how{margin-top:10px;font-size:13px;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
-
-/* Timeline line */
-.track-wrap{margin:40px auto 0;width:100%;max-width:1200px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.track{position:relative;min-width:900px;height:150px;padding:0 40px}
-.track::before{content:"";position:absolute;left:40px;right:40px;top:56px;height:3px;border-radius:2px;
-  background:linear-gradient(90deg,var(--blue),#8a7dff 55%,var(--red));box-shadow:0 0 18px rgba(75,213,255,.45)}
+.top{flex:1;display:flex;flex-direction:column;justify-content:center;transition:flex .5s ease}
+.page.open .top{flex:0}
+header{text-align:center;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,5vw,56px);line-height:1;margin:0;letter-spacing:.06em}
+.how{margin-top:12px;font-size:14px;color:var(--dim)}
+.track-wrap{margin:44px auto 0;width:100%;max-width:1150px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track{position:relative;min-width:880px;height:120px;padding:0 40px}
+.track::before{content:"";position:absolute;left:40px;right:40px;top:31px;height:1px;background:var(--line)}
 .nodes{position:relative;display:flex;justify-content:space-between;height:100%}
-.node{all:unset;cursor:pointer;position:relative;width:110px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.dot{margin-top:44px;width:26px;height:26px;border-radius:50%;background:var(--space);border:3px solid var(--blue);box-shadow:0 0 12px rgba(75,213,255,.6);transition:transform .2s,background .2s,border-color .2s}
-.node:last-child .dot{border-color:var(--red);box-shadow:0 0 14px rgba(255,90,78,.7)}
-.node:hover .dot,.node:focus-visible .dot{transform:scale(1.2)}
-.node[aria-selected="true"] .dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 22px rgba(255,232,31,.8);transform:scale(1.3)}
+.node{all:unset;cursor:pointer;position:relative;width:104px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.dot{margin-top:24px;width:15px;height:15px;border-radius:50%;background:var(--space);border:1.5px solid var(--ink);transition:transform .2s,background .2s}
+.node:hover .dot{transform:scale(1.25)}
+.node[aria-selected="true"] .dot{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
 .node:focus-visible{outline:none}
-.node:focus-visible .lbl{outline:1px dashed var(--gold);outline-offset:3px}
-.yr{font-family:var(--display);font-size:12px;letter-spacing:.12em;color:var(--dim)}
-.lbl{font-family:var(--display);font-weight:700;font-size:14px;line-height:1.15;text-transform:uppercase;letter-spacing:.04em}
-.node[aria-selected="true"] .lbl{color:var(--gold)}
-
-/* Panel */
-.panel{margin:26px auto 0;width:100%;max-width:1100px;background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:26px 28px;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.panel h2{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1}
-.panel .when{font-family:var(--display);color:var(--dim);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.split{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
-.side{border-radius:10px;padding:18px 20px;min-width:0}
-.side h3{font-family:var(--display);font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
-.side p,.side li{font-size:16.5px;line-height:1.55;margin:0}
+.node:focus-visible .lbl{text-decoration:underline;text-underline-offset:4px}
+.lbl{font-size:14px;line-height:1.25;color:var(--dim)}
+.node:hover .lbl,.node[aria-selected="true"] .lbl{color:var(--ink)}
+.panel{margin:20px auto 0;width:100%;max-width:880px;border-top:1px solid var(--line);padding-top:28px}
+.panel[hidden]{display:none}
+.panel h2{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(22px,3vw,30px);margin:0 0 4px}
+.panel .when{display:block;color:var(--dim);font-size:14px;margin:0 0 24px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.side{min-width:0}
+.side h3,.check b{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.side p,.side li{font-size:16.5px;line-height:1.6;margin:0}
 .side ul{margin:0;padding-left:18px;display:grid;gap:8px}
-.gal{background:rgba(75,213,255,.08);border:1px solid rgba(75,213,255,.28)} .gal h3{color:var(--blue)}
-.us{background:rgba(255,90,78,.08);border:1px solid rgba(255,90,78,.3)} .us h3{color:var(--red)}
-.check{margin-top:18px;display:flex;gap:14px;align-items:flex-start;background:rgba(111,227,165,.08);border:1px solid rgba(111,227,165,.3);border-radius:10px;padding:14px 18px}
-.check b{font-family:var(--display);color:var(--green);font-size:13px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;padding-top:3px}
-.check p{margin:0;font-size:16px;line-height:1.5}
-.clip{display:inline-block;margin-top:14px;color:var(--gold);font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,232,31,.5);border-radius:6px;padding:7px 12px}
-.clip:hover,.clip:focus-visible{background:rgba(255,232,31,.12);outline:none}
-.navrow{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
-.navrow button{all:unset;cursor:pointer;font-family:var(--display);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:8px 12px;border:1px solid var(--edge);border-radius:6px}
-.navrow button:hover,.navrow button:focus-visible{color:var(--ink);border-color:var(--blue)}
-.navrow button[disabled]{opacity:.3;pointer-events:none}
-.final blockquote{font-family:var(--body);font-style:italic;font-size:clamp(20px,2.6vw,28px);color:var(--gold);margin:0 0 16px;line-height:1.35}
-.final p{font-size:17px;line-height:1.6;margin:0 0 12px;max-width:70ch}
-footer{margin-top:auto;padding-top:34px;text-align:center;color:var(--dim);font-size:12.5px;letter-spacing:.04em}
-footer a{color:var(--blue)}
-.fade{animation:panelIn .45s ease}
-@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (max-width:760px){.split{grid-template-columns:1fr}.panel{padding:20px 18px}.check{flex-direction:column;gap:6px}}
+.check{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.check p{margin:0;font-size:16.5px;line-height:1.6}
+.clip{display:inline-block;margin-top:20px;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.navrow{display:flex;justify-content:space-between;margin-top:30px;gap:10px}
+.navrow button{all:unset;cursor:pointer;font-size:14px;color:var(--dim)}
+.navrow button:hover,.navrow button:focus-visible{color:var(--ink)}
+.navrow button[disabled]{visibility:hidden}
+.final blockquote{font-style:italic;font-size:clamp(20px,2.4vw,26px);margin:0 0 20px;line-height:1.4}
+.final blockquote span{display:block;margin-top:8px;font-size:14px;font-style:normal;color:var(--dim)}
+.final p{font-size:16.5px;line-height:1.65;margin:0 0 14px}
+footer{margin-top:auto;padding-top:40px;text-align:center;color:var(--dim);font-size:12.5px}
+footer a{color:var(--dim)}
+.fade{animation:panelIn .4s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:24px}}
 @media (prefers-reduced-motion:reduce){.fade,#intro p{animation:none;opacity:1}}
 </style>
 </head>
@@ -93,16 +77,14 @@ footer a{color:var(--blue)}
 </div>
 
 <div class="page">
-  <header>
-    <div class="kicker">The Clone Wars &nbsp;vs.&nbsp; The United States</div>
+  <div class="top"><header>
     <h1>How the Republic Fell</h1>
-    <p class="sub">Eight steps took the Galactic Republic from democracy to Empire, all of them legal. Click each one to see the matching moment in American history, and the check that the Republic never had.</p>
-    <div class="how">Click an event &nbsp;·&nbsp; or use ← → keys</div>
+    <div class="how">Click an event on the line</div>
   </header>
 
-  <div class="track-wrap"><div class="track"><div class="nodes" id="nodes" role="tablist" aria-label="Timeline events"></div></div></div>
+  <div class="track-wrap"><div class="track"><div class="nodes" id="nodes" role="tablist" aria-label="Timeline events"></div></div></div></div>
 
-  <section class="panel" id="panel" role="tabpanel" aria-live="polite"></section>
+  <section class="panel" id="panel" role="tabpanel" aria-live="polite" hidden></section>
 
   <footer>USG&amp;E Final Project · Star Wars: The Clone Wars vs. the US Government · <a href="#" id="replay">Replay intro</a></footer>
 </div>
@@ -141,31 +123,32 @@ const EVENTS = [
    check:`Article 92 of the Uniform Code of Military Justice only requires soldiers to obey <em>lawful</em> orders. American soldiers can refuse. The clones never had that choice.`,
    clip:["Watch: Order 66","1TjVKYN1dvx5d762EeZIQLQTs8lbAL8ha"] },
  { short:"The Empire", yr:"19 BBY", title:"The Empire, With Applause", when:"Revenge of the Sith · 19 BBY", final:true,
-   html:`<blockquote>“So this is how liberty dies… with thunderous applause.” <br><span style="font-size:.6em;color:var(--dim);font-style:normal">— Padmé Amidala</span></blockquote>
+   html:`<blockquote>“So this is how liberty dies… with thunderous applause.” <span>— Padmé Amidala</span></blockquote>
    <p>The Republic fell slowly and legally, and every check failed at the same time: the Senate, the Jedi, the soldiers, and the truth.</p>
-   <p><b style="color:var(--gold)">Could the US fall the same way?</b> It has made some of the same moves. The difference is that its safeguards still work: courts, a free press, term limits, elections, and soldiers who can refuse unlawful orders. The clones had no choice. Americans still do, but only if people actually use those checks.</p>` }
+   <p><b>Could the US fall the same way?</b> It has made some of the same moves. The difference is that its safeguards still work: courts, a free press, term limits, elections, and soldiers who can refuse unlawful orders. The clones had no choice. Americans still do, but only if people actually use those checks.</p>` }
 ];
 
 const nodes = document.getElementById("nodes"), panel = document.getElementById("panel");
-let cur = 0;
+let cur = -1;
 EVENTS.forEach((e,i)=>{
   const b = document.createElement("button");
   b.className="node"; b.setAttribute("role","tab"); b.id="n"+i;
-  b.innerHTML = `<span class="dot"></span><span class="yr">${e.yr}</span><span class="lbl">${e.short}</span>`;
+  b.innerHTML = `<span class="dot"></span><span class="lbl">${e.short}</span>`;
   b.addEventListener("click",()=>select(i));
   nodes.appendChild(b);
 });
 function select(i){
   cur = i; const e = EVENTS[i];
+  panel.hidden=false; document.querySelector(".page").classList.add("open");
   [...nodes.children].forEach((n,k)=>{n.setAttribute("aria-selected", k===i); n.tabIndex = k===i?0:-1});
-  nodes.children[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  
   const body = e.final ? `<div class="final">${e.html}</div>` : `
     <div class="split">
       <div class="side gal"><h3>In the Clone Wars</h3>${e.gal}</div>
       <div class="side us"><h3>In the United States</h3>${e.us}</div>
     </div>
     <div class="check"><b>The Check</b><p>${e.check}</p></div>
-    ${e.clip?`<a class="clip" href="${D+e.clip[1]}/view" target="_blank" rel="noopener">▶ ${e.clip[0]}</a>`:""}`;
+    ${e.clip?`<a class="clip" href="${D+e.clip[1]}/view" target="_blank" rel="noopener">${e.clip[0]} ↗</a>`:""}`;
   panel.innerHTML = `<div class="fade">
     <div class="panel-head"><h2>${i+1}. ${e.title}</h2><span class="when">${e.when}</span></div>
     ${body}
@@ -176,17 +159,15 @@ function select(i){
 document.addEventListener("keydown",ev=>{
   if(!document.getElementById("intro").classList.contains("gone")) return;
   if(ev.key==="ArrowRight") select(Math.min(EVENTS.length-1,cur+1));
-  if(ev.key==="ArrowLeft") select(Math.max(0,cur-1));
+  if(ev.key==="ArrowLeft" && cur>0) select(cur-1);
 });
-select(0);
 
 /* Intro */
 const intro = document.getElementById("intro");
 function hideIntro(){ intro.classList.add("gone"); }
 intro.addEventListener("click",hideIntro);
 intro.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" ") hideIntro(); });
-setTimeout(hideIntro, 5200);
-document.getElementById("replay").addEventListener("click",e=>{e.preventDefault(); intro.classList.remove("gone"); intro.querySelector("p").style.animation="none"; void intro.offsetWidth; intro.querySelector("p").style.animation=""; setTimeout(hideIntro,5200);});
+document.getElementById("replay").addEventListener("click",e=>{e.preventDefault(); intro.classList.remove("gone"); intro.querySelector("p").style.animation="none"; void intro.offsetWidth; intro.querySelector("p").style.animation=""; });
 
 /* Starfield */
 (function(){
@@ -198,9 +179,7 @@ document.getElementById("replay").addEventListener("click",e=>{e.preventDefault(
     for(let i=0;i<n;i++) stars.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*0.9+0.1,t:Math.random()*6.28,s:Math.random()*0.02+0.005});
   }
   function frame(){
-    x.fillStyle="#02030a"; x.fillRect(0,0,w,h);
-    const g=x.createRadialGradient(w*.75,h*.15,0,w*.75,h*.15,w*.6); g.addColorStop(0,"rgba(60,70,160,.16)"); g.addColorStop(1,"rgba(0,0,0,0)");
-    x.fillStyle=g; x.fillRect(0,0,w,h);
+    x.fillStyle="#030305"; x.fillRect(0,0,w,h);
     for(const s of stars){
       if(!reduce){ s.x -= s.z*0.18; if(s.x<0){s.x=w;s.y=Math.random()*h;} s.t+=s.s; }
       const a = 0.35+0.65*Math.abs(Math.sin(s.t))*s.z;
